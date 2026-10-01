@@ -8,63 +8,73 @@
 <link rel="stylesheet" href="assets/css/t3-styles.css">
 </head>
 <body>
-<div class="login-page">
-    <div class="login-left">
-        <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200&auto=format&fit=crop" alt="Campus">
-        <h1>Lab &amp; Classroom Booking Portal</h1>
-        <p>Smartly book laboratories and classrooms with ease.</p>
-    </div>
+<div class="login-background" aria-hidden="true"></div>
+<div class="login-overlay" aria-hidden="true"></div>
 
-    <div class="login-right">
-        <div class="login-box card">
-            <h2>Welcome Back!</h2>
-            <p style="margin-bottom:20px;color:#6b7280;">Sign in to continue</p>
-
-            <div id="login-error" class="t3-error" style="display:none;"></div>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" placeholder="Enter your email" autocomplete="email">
+<main class="login-page">
+    <section class="login-box card" aria-labelledby="login-title">
+        <header class="login-brand">
+            <img src="assets/images/MMCOE_logo.jpeg" alt="Marathwada Mitra Mandal's College of Engineering">
+            <div>
+                <p class="login-college-name">Marathwada Mitra Mandal's</p>
+                <p class="login-college-subtitle">College of Engineering, Pune</p>
             </div>
+        </header>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
-                <small style="color:#9ca3af;font-size:11px;">Demo: any password works with a valid email.</small>
-            </div>
-
-            <button type="button" class="btn" id="login-btn" style="width:100%;">
-                Login
-            </button>
-
-            <div id="login-loading" style="display:none;text-align:center;margin-top:14px;">
-                <span class="t3-stat-loading" style="display:inline-block;width:120px;"></span>
-            </div>
-
-            <div style="margin-top:20px;padding-top:16px;border-top:1px solid #e5e7eb;">
-                <p style="font-size:13px;color:#6b7280;margin-bottom:8px;">Demo credentials:</p>
-                <table style="font-size:12px;width:100%;border-collapse:collapse;">
-                    <tr style="background:#f8fafc;">
-                        <th style="padding:6px 8px;text-align:left;border:1px solid #e5e7eb;">Role</th>
-                        <th style="padding:6px 8px;text-align:left;border:1px solid #e5e7eb;">Email</th>
-                    </tr>
-                    <tr>
-                        <td style="padding:6px 8px;border:1px solid #e5e7eb;">Faculty</td>
-                        <td style="padding:6px 8px;border:1px solid #e5e7eb;cursor:pointer;color:#2563eb;" onclick="fillEmail('anjali.deshmukh@college.edu')">anjali.deshmukh@college.edu</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:6px 8px;border:1px solid #e5e7eb;">Lab Assistant</td>
-                        <td style="padding:6px 8px;border:1px solid #e5e7eb;cursor:pointer;color:#2563eb;" onclick="fillEmail('amit.patil@college.edu')">amit.patil@college.edu</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:6px 8px;border:1px solid #e5e7eb;">Admin</td>
-                        <td style="padding:6px 8px;border:1px solid #e5e7eb;cursor:pointer;color:#2563eb;" onclick="fillEmail('admin@college.edu')">admin@college.edu</td>
-                    </tr>
-                </table>
-            </div>
+        <div class="login-heading">
+            <p class="login-portal-name">Lab &amp; Classroom Resource Portal</p>
+            <h1 id="login-title">Welcome back</h1>
+            <p>Sign in to continue to your workspace.</p>
         </div>
-    </div>
-</div>
+
+        <div id="login-error" class="t3-error" style="display:none;"></div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+            <small class="login-demo-note">Demo: any password works with a valid email.</small>
+        </div>
+
+        <button type="button" class="btn login-submit" id="login-btn">
+            Login
+        </button>
+
+        <div id="login-loading" class="login-loading" style="display:none;">
+            <span class="t3-stat-loading"></span>
+        </div>
+
+        <div class="login-demo-credentials">
+            <p>Demo credentials</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Role</th>
+                        <th scope="col">Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Faculty</td>
+                        <td class="login-demo-email" onclick="fillEmail('anjali.deshmukh@college.edu')">anjali.deshmukh@college.edu</td>
+                    </tr>
+                    <tr>
+                        <td>Lab Assistant</td>
+                        <td class="login-demo-email" onclick="fillEmail('amit.patil@college.edu')">amit.patil@college.edu</td>
+                    </tr>
+                    <tr>
+                        <td>Admin</td>
+                        <td class="login-demo-email" onclick="fillEmail('admin@college.edu')">admin@college.edu</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
 
 <script>
 function fillEmail(email) {
